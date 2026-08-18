@@ -1,0 +1,897 @@
+===================================================================
+PM3 session log - driven by Claude Code - started 2026-08-16 11:05:41
+client: v4.20728-94-g6df95a2dc
+===================================================================
+>>> STEP 1: lf t55xx detect
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+
+[usb|script] pm3 --> lf t55xx detect
+[=]  Chip type......... T55x7
+[=]  Modulation........ ASK
+[=]  Bit rate.......... 2 - RF/32
+[=]  Inverted.......... No
+[=]  Offset............ 32
+[=]  Seq. terminator... Yes
+[=]  Block0............ 000880E8 (auto detect)
+[=]  Downlink mode..... default/fixed bit length
+[=]  Password set...... No
+
+
+>>> STEP 2: lf search  (baseline, before writing)
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+
+[usb|script] pm3 --> lf search
+
+[=] Note: False Positives ARE possible
+[=] 
+[=] Checking for known tags...
+[=] 
+[-] No known 125/134 kHz tags found!
+[+] Chipset... T55xx
+[?] Hint: Try `lf t55xx` commands
+
+>>> STEP 3: lf em 410x clone --id DEADBEEF01   (WRITES to the T5577)
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+
+[usb|script] pm3 --> lf em 410x clone --id DEADBEEF01
+[+] Preparing to clone EM4102 to T55x7 tag with EM Tag ID DEADBEEF01 (RF/64)
+[=] Encoded to FF EF B4 DD FB DF 00 62 
+[#] Clock rate: 64
+[#] Tag T55x7 written with 0xffefb4ddfbdf0062
+[+] Done!
+[?] Hint: Try `lf em 410x reader` to verify
+
+>>> STEP 4: lf search  (verify the write)
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+
+[usb|script] pm3 --> lf search
+
+[=] Note: False Positives ARE possible
+[=] 
+[=] Checking for known tags...
+[=] 
+[+] EM 410x ID DEADBEEF01
+[+] EM410x ( RF/64 )
+[=] -------- Possible de-scramble patterns ---------
+[+] Unique TAG ID      : 7BB57DF780
+[=] HoneyWell IdentKey
+[+]     DEZ 8          : 12513025
+[+]     DEZ 10         : 2914971393
+[+]     DEZ 5.5        : 44478.61185
+[+]     DEZ 3.5A       : 222.61185
+[+]     DEZ 3.5B       : 173.61185
+[+]     DEZ 3.5C       : 190.61185
+[+]     DEZ 14/IK2     : 00956397711105
+[+]     DEZ 15/IK3     : 000531325908864
+[+]     DEZ 20/ZK      : 07111105071315070800
+[=] 
+[+] Other              : 61185_190_12513025
+[+] Pattern Paxton     : 3738381569 [0xDED32D01]
+[+] Pattern 1          : 8237766 [0x7DB2C6]
+[+] Pattern Sebury     : 61185 62 4124417  [0xEF01 0x3E 0x3EEF01]
+[+] VD / ID            : 222 / 2914971393
+[+] Pattern ELECTRA    : 57005 12513025
+[=] ------------------------------------------------
+
+[+] Valid EM410x ID found!
+
+[+] Chipset... T55xx
+[?] Hint: Try `lf t55xx` commands
+
+>>> STEP 5: lf em 410x reader  (targeted read)
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+
+[usb|script] pm3 --> lf em 410x reader
+[+] EM 410x ID DEADBEEF01
+
+>>> STEP 6: lf t55xx dump  (all blocks)
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+
+[usb|script] pm3 --> lf t55xx dump
+
+[=] ------------------------- T55xx tag memory -----------------------------
+
+[+] Page 0
+[+] blk | hex data | binary                           | ascii
+[+] ----+----------+----------------------------------+-------
+
+[+] Page 1
+[+] blk | hex data | binary                           | ascii
+[+] ----+----------+----------------------------------+-------
+
+>>> STEP 6b: detect + dump in ONE session (-s script)
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+[+] executing commands from file: /tmp/scratchpad/t55-dump.cmd
+
+[usb|script] pm3 --> lf t55xx detect
+[=]  Chip type......... T55x7
+[=]  Modulation........ ASK
+[=]  Bit rate.......... 5 - RF/64
+[=]  Inverted.......... No
+[=]  Offset............ 33
+[=]  Seq. terminator... Yes
+[=]  Block0............ 00148040 (auto detect)
+[=]  Downlink mode..... default/fixed bit length
+[=]  Password set...... No
+
+[usb|script] pm3 --> lf t55xx dump
+
+[=] ------------------------- T55xx tag memory -----------------------------
+
+[+] Page 0
+[+] blk | hex data | binary                           | ascii
+[+] ----+----------+----------------------------------+-------
+[+]  00 | 00148040 | 00000000000101001000000001000000 | ...@
+[+]  01 | FFEFB4DD | 11111111111011111011010011011101 | ....
+[+]  02 | FBDF0062 | 11111011110111110000000001100010 | ...b
+[+]  03 | 00000000 | 00000000000000000000000000000000 | ....
+[+]  04 | 00000000 | 00000000000000000000000000000000 | ....
+[+]  05 | 00000000 | 00000000000000000000000000000000 | ....
+[+]  06 | 00000000 | 00000000000000000000000000000000 | ....
+[+]  07 | 00000000 | 00000000000000000000000000000000 | ....
+
+[+] Page 1
+[+] blk | hex data | binary                           | ascii
+[+] ----+----------+----------------------------------+-------
+[+]  00 | 00148040 | 00000000000101001000000001000000 | ...@
+[+]  01 | E01500D0 | 11100000000101010000000011010000 | ....
+[+]  02 | E2B747EE | 11100010101101110100011111101110 | ..G.
+[+]  03 | 00A00003 | 00000000101000000000000000000011 | ....
+[+] Saved 48 bytes to binary file `/home/nemo/lf-t55xx-FFEFB4DD-FBDF0062-dump.bin`
+[+] Saved to json file /home/nemo/lf-t55xx-FFEFB4DD-FBDF0062-dump.json
+
+>>> STEP 7/8: wipe -> detect -> search  (recovery, one session)
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+[+] executing commands from file: /tmp/scratchpad/t55-wipe.cmd
+
+[usb|script] pm3 --> lf t55xx wipe
+[=] Target T55x7 tag
+[=] Default configuration block 000880E0
+
+[=] Begin wiping...
+[=] Writing page 0  block: 00  data: 0x000880E0 
+[=] Writing page 0  block: 01  data: 0x00000000 
+[=] Writing page 0  block: 02  data: 0x00000000 
+[=] Writing page 0  block: 03  data: 0x00000000 
+[=] Writing page 0  block: 04  data: 0x00000000 
+[=] Writing page 0  block: 05  data: 0x00000000 
+[=] Writing page 0  block: 06  data: 0x00000000 
+[=] Writing page 0  block: 07  data: 0x00000000 
+[usb|script] pm3 --> lf t55xx detect
+[=]  Chip type......... T55x7
+[=]  Modulation........ ASK
+[=]  Bit rate.......... 2 - RF/32
+[=]  Inverted.......... No
+[=]  Offset............ 33
+[=]  Seq. terminator... Yes
+[=]  Block0............ 000880E0 (auto detect)
+[=]  Downlink mode..... default/fixed bit length
+[=]  Password set...... No
+
+[usb|script] pm3 --> lf search
+
+[=] Note: False Positives ARE possible
+[=] 
+[=] Checking for known tags...
+[=] 
+[-] No known 125/134 kHz tags found!
+[+] Chipset... T55xx
+[?] Hint: Try `lf t55xx` commands
+
+>>> HF STEP 1: hf search + hf 14a info  (identify, capture original UID)
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+[+] executing commands from file: /tmp/scratchpad/hf-id.cmd
+
+[usb|script] pm3 --> hf search
+
+[\]                                          
+
+[|] Searching for ThinFilm tag...
+[/]                                          
+
+[-] Searching for Topaz tag...
+[\]                                          
+
+[|] Searching for LTO-CM tag...
+[/]                                          
+
+[-] Searching for ISO14443-A tag...
+[=] ---------- ISO14443-A Information ----------
+[+]  UID: 6A 0B 1F 5E   ( ONUID, re-used )
+[+] ATQA: 00 04
+[+]  SAK: 08 [2]
+[+] Possible types:
+[+]    MIFARE Classic 1K
+[=] 
+[=] Proprietary non iso14443-4 card found
+[=] RATS not supported
+
+[+] Magic capabilities... Gen 1a
+[+] Magic capabilities... Gen 4 GDM / USCUID ( Gen4 Magic Wakeup )
+[+] Magic capabilities... Gen 4 GDM / USCUID ( Gen1 Magic Wakeup )
+[+] Prng detection..... weak
+
+[?] Hint: Use `hf mf c*` magic commands
+[?] Hint: Use `hf mf gdm* --gen1a` magic commands
+[?] Hint: Try `hf mf info`
+
+
+[+] Valid ISO 14443-A tag found
+
+
+[\]                                          
+
+[|] Searching for LEGIC tag...
+[/]                                          
+
+[-] Searching for TEXKOM tag...
+[\]                                          
+
+[|] Searching for Fuji/Xerox tag...
+[/]                                          
+
+[-] Searching for ISO14443-B tag...
+[\]                                          
+
+[|] Searching for ISO15693 tag...
+[/]                                          
+
+[-] Searching for iCLASS / PicoPass tag...
+[\]                                          
+
+[|] Searching for FeliCa tag...
+[/]                                          
+[usb|script] pm3 --> hf 14a info
+
+[=] ---------- ISO14443-A Information ----------
+[+]  UID: 6A 0B 1F 5E   ( ONUID, re-used )
+[+] ATQA: 00 04
+[+]  SAK: 08 [2]
+[+] Possible types:
+[+]    MIFARE Classic 1K
+[=] 
+[=] Proprietary non iso14443-4 card found
+[=] RATS not supported
+
+[+] Magic capabilities... Gen 1a
+[+] Magic capabilities... Gen 4 GDM / USCUID ( Gen4 Magic Wakeup )
+[+] Magic capabilities... Gen 4 GDM / USCUID ( Gen1 Magic Wakeup )
+[!!] UART:: write time-out
+[!] failed to set device debug loglevel
+[!!] UART:: write time-out
+
+>>> HF STEP 2: hf mf info  (fresh session, watch for UART timeouts)
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+
+[!!] ERROR: cannot communicate with the Proxmark3
+
+--- rc=0 ---
+
+>>> sanity: hw ping x3
+[!!] ERROR: cannot communicate with the Proxmark3
+[!!] ERROR: cannot communicate with the Proxmark3
+[!!] ERROR: cannot communicate with the Proxmark3
+
+>>> HF STEP 2 (retry): hf 14a info x3, isolated, no hf search
+--- run 1 ---
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+
+[usb|script] pm3 --> hf 14a info
+
+[=] ---------- ISO14443-A Information ----------
+[+]  UID: 6A 0B 1F 5E   ( ONUID, re-used )
+[+] ATQA: 00 04
+[+]  SAK: 08 [2]
+[+] Possible types:
+[+]    MIFARE Classic 1K
+[=] 
+[=] Proprietary non iso14443-4 card found
+[=] RATS not supported
+
+[+] Magic capabilities... Gen 1a
+[+] Magic capabilities... Gen 4 GDM / USCUID ( Gen4 Magic Wakeup )
+[+] Magic capabilities... Gen 4 GDM / USCUID ( Gen1 Magic Wakeup )
+[+] Prng detection..... weak
+
+[?] Hint: Use `hf mf c*` magic commands
+[?] Hint: Use `hf mf gdm* --gen1a` magic commands
+[?] Hint: Try `hf mf info`
+
+--- run 2 ---
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+
+[usb|script] pm3 --> hf 14a info
+
+[=] ---------- ISO14443-A Information ----------
+[+]  UID: 6A 0B 1F 5E   ( ONUID, re-used )
+[+] ATQA: 00 04
+[+]  SAK: 08 [2]
+[+] Possible types:
+[+]    MIFARE Classic 1K
+[=] 
+[=] Proprietary non iso14443-4 card found
+[=] RATS not supported
+
+[+] Magic capabilities... Gen 1a
+[+] Magic capabilities... Gen 4 GDM / USCUID ( Gen4 Magic Wakeup )
+[+] Magic capabilities... Gen 4 GDM / USCUID ( Gen1 Magic Wakeup )
+[+] Prng detection..... weak
+
+[?] Hint: Use `hf mf c*` magic commands
+[?] Hint: Use `hf mf gdm* --gen1a` magic commands
+[?] Hint: Try `hf mf info`
+
+--- run 3 ---
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+
+[usb|script] pm3 --> hf 14a info
+
+[=] ---------- ISO14443-A Information ----------
+[+]  UID: 6A 0B 1F 5E   ( ONUID, re-used )
+[+] ATQA: 00 04
+[+]  SAK: 08 [2]
+[+] Possible types:
+[+]    MIFARE Classic 1K
+[=] 
+[=] Proprietary non iso14443-4 card found
+[=] RATS not supported
+
+[+] Magic capabilities... Gen 1a
+[+] Magic capabilities... Gen 4 GDM / USCUID ( Gen4 Magic Wakeup )
+[+] Magic capabilities... Gen 4 GDM / USCUID ( Gen1 Magic Wakeup )
+[+] Prng detection..... weak
+
+[?] Hint: Use `hf mf c*` magic commands
+[?] Hint: Use `hf mf gdm* --gen1a` magic commands
+[?] Hint: Try `hf mf info`
+
+--- ping after ---
+[+] Ping response received in 12 ms and content ( ok )
+
+>>> HF STEP 3: hf mf info
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+
+[usb|script] pm3 --> hf mf info
+
+[=] --- ISO14443-a Information -----------------------------
+[+]  UID: 6A 0B 1F 5E 
+[+] ATQA: 00 04
+[+]  SAK: 08 [1]
+
+[=] --- Keys Information
+[+] loaded 2 user keys
+[+] loaded 61 hardcoded keys
+[+] Sector 0 key A... FFFFFFFFFFFF
+[+] Sector 0 key B... FFFFFFFFFFFF
+[+] Sector 1 key A... FFFFFFFFFFFF
+[+] Sector 1 key B... FFFFFFFFFFFF
+[+] Backdoor key..... same as key A/B
+[+] Block 0.......... 6A0B1F5E200804006263646566676869 | bcdefghi
+
+[=] --- Fingerprint
+[+] Fudan based card
+
+[=] --- Magic Tag Information
+
+[+] Magic capabilities... Gen 1a
+[+] Magic capabilities... Gen 4 GDM / USCUID ( Gen4 Magic Wakeup )
+[+] Magic capabilities... Gen 4 GDM / USCUID ( Gen1 Magic Wakeup )
+
+[=] --- PRNG Information
+[+] Prng....... weak
+
+--- health check ---
+[+] Ping response received in 3 ms and content ( ok )
+
+>>> HF STEP 4: hf mf autopwn
+[+] Target sector   2 key type B -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector   3 key type A -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector   3 key type B -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector   4 key type A -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector   4 key type B -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector   5 key type A -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector   5 key type B -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector   6 key type A -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector   6 key type B -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector   7 key type A -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector   7 key type B -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector   8 key type A -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector   8 key type B -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector   9 key type A -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector   9 key type B -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector  10 key type A -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector  10 key type B -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector  11 key type A -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector  11 key type B -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector  12 key type A -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector  12 key type B -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector  13 key type A -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector  13 key type B -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector  14 key type A -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector  14 key type B -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector  15 key type A -- found valid key [ FFFFFFFFFFFF ]
+[+] Target sector  15 key type B -- found valid key [ FFFFFFFFFFFF ]
+
+[+] -----+-----+--------------+---+--------------+----
+[+]  Sec | Blk | key A        |res| key B        |res
+[+] -----+-----+--------------+---+--------------+----
+[+]  000 | 003 | FFFFFFFFFFFF | D | FFFFFFFFFFFF | D 
+[+]  001 | 007 | FFFFFFFFFFFF | D | FFFFFFFFFFFF | D 
+[+]  002 | 011 | FFFFFFFFFFFF | D | FFFFFFFFFFFF | D 
+[+]  003 | 015 | FFFFFFFFFFFF | D | FFFFFFFFFFFF | D 
+[+]  004 | 019 | FFFFFFFFFFFF | D | FFFFFFFFFFFF | D 
+[+]  005 | 023 | FFFFFFFFFFFF | D | FFFFFFFFFFFF | D 
+[+]  006 | 027 | FFFFFFFFFFFF | D | FFFFFFFFFFFF | D 
+[+]  007 | 031 | FFFFFFFFFFFF | D | FFFFFFFFFFFF | D 
+[+]  008 | 035 | FFFFFFFFFFFF | D | FFFFFFFFFFFF | D 
+[+]  009 | 039 | FFFFFFFFFFFF | D | FFFFFFFFFFFF | D 
+[+]  010 | 043 | FFFFFFFFFFFF | D | FFFFFFFFFFFF | D 
+[+]  011 | 047 | FFFFFFFFFFFF | D | FFFFFFFFFFFF | D 
+[+]  012 | 051 | FFFFFFFFFFFF | D | FFFFFFFFFFFF | D 
+[+]  013 | 055 | FFFFFFFFFFFF | D | FFFFFFFFFFFF | D 
+[+]  014 | 059 | FFFFFFFFFFFF | D | FFFFFFFFFFFF | D 
+[+]  015 | 063 | FFFFFFFFFFFF | D | FFFFFFFFFFFF | D 
+[+] -----+-----+--------------+---+--------------+----
+[=] ( D:Dictionary / S:darkSide / U:User / R:Reused / N:Nested / H:Hardnested / C:statiCnested / A:keyA  )
+
+
+[+] Generating binary key file
+[+] Found keys have been dumped to `/home/nemo/hf-mf-6A0B1F5E-key.bin`
+[=] --[ FFFFFFFFFFFF ]-- has been inserted for unknown keys where res is 0
+[=] Transferring keys to simulator memory ( ok )
+[=] Dumping card content to emulator memory (Cmd Error: 04 can occur)
+[=] downloading card content from emulator memory
+[+] Saved 1024 bytes to binary file `/home/nemo/hf-mf-6A0B1F5E-dump.bin`
+[+] Saved to json file /home/nemo/hf-mf-6A0B1F5E-dump.json
+[=] Autopwn execution time: 2 seconds
+--- health check ---
+[+] Ping response received in 6 ms and content ( ok )
+
+>>> HF STEP 5: hf mf cview  (read via Gen1a backdoor, no keys)
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+
+[usb|script] pm3 --> hf mf cview
+[+] View magic Gen1a MIFARE Classic 1K
+[=] .................................................................
+
+[=] -----+-----+-------------------------------------------------+-----------------
+[=]  sec | blk | data                                            | ascii
+[=] -----+-----+-------------------------------------------------+-----------------
+[=]    0 |   0 | 6A 0B 1F 5E 20 08 04 00 62 63 64 65 66 67 68 69 | j..^ ...bcdefghi
+[=]      |   1 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |   2 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |   3 | FF FF FF FF FF FF FF 07 80 69 FF FF FF FF FF FF | .........i......
+[=]    1 |   4 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |   5 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |   6 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |   7 | FF FF FF FF FF FF FF 07 80 69 FF FF FF FF FF FF | .........i......
+[=]    2 |   8 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |   9 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |  10 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |  11 | FF FF FF FF FF FF FF 07 80 69 FF FF FF FF FF FF | .........i......
+[=]    3 |  12 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |  13 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |  14 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |  15 | FF FF FF FF FF FF FF 07 80 69 FF FF FF FF FF FF | .........i......
+[=]    4 |  16 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |  17 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |  18 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |  19 | FF FF FF FF FF FF FF 07 80 69 FF FF FF FF FF FF | .........i......
+[=]    5 |  20 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+...
+--- health check ---
+[+] Ping response received in 7 ms and content ( ok )
+
+>>> HF STEP 6: csetuid 11223344 -> verify -> restore 6A0B1F5E -> verify
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+[+] executing commands from file: /tmp/scratchpad/hf-uid.cmd
+
+[usb|script] pm3 --> hf mf csetuid -u 11223344
+[+] old block 0... 6A0B1F5E200804006263646566676869
+[+] new block 0... 11223344440804006263646566676869
+[+] Old UID... 6A 0B 1F 5E 
+[+] New UID... 11 22 33 44  ( verified )
+[usb|script] pm3 --> hf 14a info
+
+[=] ---------- ISO14443-A Information ----------
+[+]  UID: 11 22 33 44   ( ONUID, re-used )
+[+] ATQA: 00 04
+[+]  SAK: 08 [2]
+[+]    MIFARE Classic 1K
+
+[+] Prng detection..... weak
+
+
+[usb|script] pm3 --> hf mf csetuid -u 6A0B1F5E
+[+] old block 0... 11223344440804006263646566676869
+[+] new block 0... 6A0B1F5E200804006263646566676869
+[+] Old UID... 11 22 33 44 
+[+] New UID... 6A 0B 1F 5E  ( verified )
+[usb|script] pm3 --> hf 14a info
+
+[=] ---------- ISO14443-A Information ----------
+[+]  UID: 6A 0B 1F 5E   ( ONUID, re-used )
+[+] ATQA: 00 04
+[+]  SAK: 08 [2]
+[+]    MIFARE Classic 1K
+
+[+] Prng detection..... weak
+
+
+--- health check ---
+[+] Ping response received in 18 ms and content ( ok )
+
+>>> EMULATION TEST: eload -> eview (no card required)
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+[+] executing commands from file: /tmp/scratchpad/emu.cmd
+
+[usb|script] pm3 --> hf mf eload -f /home/nemo/hf-mf-6A0B1F5E-dump.bin --1k
+[=] Upload 64 blocks 1024 bytes
+[+] Loaded 1024 bytes from binary file `/home/nemo/hf-mf-6A0B1F5E-dump.bin`
+[=] Uploading to emulator memory
+[=] ....
+[?] Hint: You are ready to simulate. See `hf mf sim -h`
+[=] Done!
+[usb|script] pm3 --> hf mf eview
+[=] downloading emulator memory
+
+[=] -----+-----+-------------------------------------------------+-----------------
+[=]  sec | blk | data                                            | ascii
+[=] -----+-----+-------------------------------------------------+-----------------
+[=]    0 |   0 | 6A 0B 1F 5E 20 08 04 00 62 63 64 65 66 67 68 69 | j..^ ...bcdefghi
+[=]      |   1 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |   2 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |   3 | FF FF FF FF FF FF FF 07 80 69 FF FF FF FF FF FF | .........i......
+[=]    1 |   4 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |   5 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |   6 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |   7 | FF FF FF FF FF FF FF 07 80 69 FF FF FF FF FF FF | .........i......
+[=]    2 |   8 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |   9 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |  10 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |  11 | FF FF FF FF FF FF FF 07 80 69 FF FF FF FF FF FF | .........i......
+[=]    3 |  12 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |  13 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |  14 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | ................
+[=]      |  15 | FF FF FF FF FF FF FF 07 80 69 FF FF FF FF FF FF | .........i......
+--- health ---
+[+] Ping response received in 17 ms and content ( ok )
+
+>>> [REDACTED] hf 14a info  (identification only)
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+
+[usb|script] pm3 --> hf 14a info
+--- health ---
+[+] Ping response received in 6 ms and content ( ok )
+
+>>> hf iclass info
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+
+[usb|script] pm3 --> hf iclass info
+
+>>> hf 15 info
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+
+[usb|script] pm3 --> hf 15 info
+[=] Using scan mode
+[!] no tag found
+
+>>> hf legic info
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+
+[usb|script] pm3 --> hf legic info
+[!] Failed to identify tagtype
+
+>>> hf felica info
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+
+[usb|script] pm3 --> hf felica info
+
+>>> hf 14b info
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+
+[usb|script] pm3 --> hf 14b info
+
+>>> lf search  ([REDACTED] card on HF antenna)
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+
+[usb|script] pm3 --> lf search
+
+[=] Note: False Positives ARE possible
+[=] 
+[=] Checking for known tags...
+[=] 
+[REDACTED] personal credential data removed 2026-08-16
+
+[REDACTED] credential type removed 2026-08-17
+
+[+] Chipset... T55xx
+[?] Hint: Try `lf t55xx` commands
+
+>>> [REDACTED] personal-credential read removed 2026-08-17 (share-safe pass)
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+[+] executing commands from file: /tmp/scratchpad/redacted.cmd
+
+[usb|script] pm3 --> lf search
+
+[=] Note: False Positives ARE possible
+[=] 
+[=] Checking for known tags...
+[=] 
+[REDACTED] personal credential data removed 2026-08-16
+
+[REDACTED] credential type removed 2026-08-17
+
+[+] Chipset... T55xx
+[?] Hint: Try `lf t55xx` commands
+[usb|script] pm3 --> lf t55xx detect
+[REDACTED] personal credential data removed 2026-08-16
+
+--- health ---
+[+] Ping response received in 9 ms and content ( ok )
+
+>>> SNIFF START (12:07:37) - device will capture until you press the button
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+
+[usb|script] pm3 --> hf 14a sniff
+[=] Press pm3 button to abort sniffing
+[client exited; device should still be capturing]
+
+>>> SNIFF START (12:40:34) - no timer, ends on button press
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+
+[usb|script] pm3 --> hf 14a sniff
+[=] Press pm3 button to abort sniffing
+[client exited; device is capturing until you press the button]
+[+] loaded `/home/nemo/.proxmark3/preferences.json`
+[+] executing commands from file: /tmp/scratchpad/trace.cmd
+
+[usb|script] pm3 --> trace list -t 14a
+[+] Recorded activity ( 3174 bytes )
+[=] start = start of start frame. end = end of frame. src = source of transfer.
+[=] ISO14443A - all times are in carrier periods (1/13.56MHz)
+
+      Start |        End | Src | Data (! denotes parity error)                                           | CRC | Annotation
+------------+------------+-----+-------------------------------------------------------------------------+-----+--------------------
+          0 |        992 | Rdr |52(7)                                                                    |     | WUPA
+       2436 |       2628 | Tag |01(0)                                                                    |     | 
+      12080 |      16848 | Rdr |50  00  57  CD                                                           |  ok | HALT
+     114032 |     122192 | Rdr |6A  01  CF  00  00  AB  B1                                               |  ok | ECP1
+     955568 |     956560 | Rdr |52(7)                                                                    |     | WUPA
+     967648 |     970112 | Rdr |93  20                                                                   |     | ANTICOLL
+     984608 |     995072 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+     996308 |     996692 | Tag |00(2)                                                                    |     | 
+    1051536 |    1056304 | Rdr |50  00  57  CD                                                           |  ok | HALT
+    1103424 |    1104416 | Rdr |52(7)                                                                    |     | WUPA
+    1115504 |    1125968 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+    1154128 |    1158896 | Rdr |50  00  57  CD                                                           |  ok | HALT
+    1218912 |    1219904 | Rdr |52(7)                                                                    |     | WUPA
+    1230992 |    1241456 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+    1289568 |    1294336 | Rdr |60  04  D1  3D                                                           |  ok | AUTH-A(4)
+    1310464 |    1319776 | Rdr |20  37  C1! DD  5A! B8  7A  51!                                          |  !! | 
+    1359936 |    1364640 | Rdr |A0  AA  CA  AF                                                           |  !! | WRITEBLOCK(170)
+    1411376 |    1416144 | Rdr |13  47  3A! 6C!                                                          |  !! | 
+    1451376 |    1456080 | Rdr |3A  A6  EA! 25!                                                          |  !! | READ RANGE (166-234) (?)
+    1491056 |    1495760 | Rdr |5B  25  69! 9A                                                           |  !! | 
+    1552656 |    1557360 | Rdr |AF  18! B5  F0                                                           |  !! | 
+    1594272 |    1599040 | Rdr |50  00  57  CD                                                           |  ok | HALT
+    1643264 |    1644256 | Rdr |52(7)                                                                    |     | WUPA
+    1655344 |    1665808 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+    1667044 |    1667300 | Tag |00(1)                                                                    |     | 
+    1709664 |    1714432 | Rdr |50  00  57  CD                                                           |  ok | HALT
+    1767456 |    1768448 | Rdr |52(7)                                                                    |     | WUPA
+    1779536 |    1790000 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+    1830480 |    1835248 | Rdr |60  04  D1  3D                                                           |  ok | AUTH-A(4)
+    1838292 |    1838484 | Tag |01(0)                                                                    |     | 
+    1851264 |    1860640 | Rdr |3A  96! 53! E6  BC  46  56! 06!                                          |  !! | READ RANGE (150-83)
+    1897552 |    1902256 | Rdr |56! 8D! 2F  8A!                                                          |  !! | 
+    1935520 |    1940224 | Rdr |AD  41! 07  00                                                           |  !! | 
+    1973616 |    1978384 | Rdr |2F  C5! 3D! CF!                                                          |  !! | 
+    2014160 |    2018864 | Rdr |2A! D4! 6B  46!                                                          |  !! | 
+    2048944 |    2053712 | Rdr |91  33  2E! 2E!                                                          |  !! | 
+    2087728 |    2092496 | Rdr |50  00  57  CD                                                           |  ok | HALT
+    2147216 |    2148208 | Rdr |52(7)                                                                    |     | WUPA
+    2159312 |    2169776 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+    2171844 |    2172164 | Tag |03(1)                                                                    |     | 
+   29662304 |   29663296 | Rdr |52(7)                                                                    |     | WUPA
+   29674384 |   29679152 | Rdr |50  00  57  CD                                                           |  ok | HALT
+   29776336 |   29784496 | Rdr |6A  01  CF  00  00  AB  B1                                               |  ok | ECP1
+   30618096 |   30619088 | Rdr |52(7)                                                                    |     | WUPA
+   30630176 |   30632640 | Rdr |93  20                                                                   |     | ANTICOLL
+   30647136 |   30657600 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+   30811264 |   30816032 | Rdr |50  00  57  CD                                                           |  ok | HALT
+   30891440 |   30892432 | Rdr |52(7)                                                                    |     | WUPA
+   30903536 |   30914000 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+   30973824 |   30978592 | Rdr |50  00  57  CD                                                           |  ok | HALT
+   31032704 |   31033696 | Rdr |52(7)                                                                    |     | WUPA
+   31035908 |   31036100 | Tag |01(0)                                                                    |     | 
+   31044800 |   31055264 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+   31114512 |   31119280 | Rdr |60  04  D1  3D                                                           |  ok | AUTH-A(4)
+   31121492 |   31121748 | Tag |00(1)                                                                    |     | 
+   31135264 |   31144576 | Rdr |07! B1! B3  74  4E  90! 05  C7!                                          |  !! | 
+   31185696 |   31190464 | Rdr |B4  F6  52! 37                                                           |  !! | 
+   31235952 |   31240720 | Rdr |7C! CE  91! 01                                                           |  !! | MAGSAFE WUPA
+   31281376 |   31286144 | Rdr |D4  AA! 69  2F                                                           |  !! | PPS - CID=4
+   31333568 |   31338272 | Rdr |10! E6! C8  14                                                           |  !! | 
+   31379296 |   31384064 | Rdr |C5  DE! C3  45                                                           |  !! | 
+   31432848 |   31437616 | Rdr |50  00  57  CD                                                           |  ok | HALT
+   31531408 |   31532400 | Rdr |52(7)                                                                    |     | WUPA
+   31543488 |   31553952 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+   31603088 |   31607856 | Rdr |50  00  57  CD                                                           |  ok | HALT
+   31663152 |   31664144 | Rdr |52(7)                                                                    |     | WUPA
+   31675248 |   31685712 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+   31729200 |   31733968 | Rdr |60  04  D1  3D                                                           |  ok | AUTH-A(4)
+   31739076 |   31739268 | Tag |01(0)                                                                    |     | 
+   31749888 |   31759264 | Rdr |86! 4C! 88! B8! 99! E3  25! ED!                                          |  !! | 
+   31804096 |   31808800 | Rdr |4F  D1! 0B  20!                                                          |  !! | 
+   31848592 |   31853360 | Rdr |6D! EE  60! A2                                                           |  !! | AUTH-6D(238)
+   31898608 |   31903376 | Rdr |4A! AC! C9! 1A                                                           |  !! | 
+   31944368 |   31949136 | Rdr |84  F4  87  83                                                           |  !! | 
+   31988624 |   31993328 | Rdr |14! FF! 61! DD                                                           |  !! | 
+   32044432 |   32049200 | Rdr |50  00  57  CD                                                           |  ok | HALT
+   32104240 |   32105232 | Rdr |52(7)                                                                    |     | WUPA
+   32106468 |   32106724 | Tag |00(1)                                                                    |     | 
+   32116320 |   32126784 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+   59724624 |   59725616 | Rdr |52(7)                                                                    |     | WUPA
+   59726868 |   59729236 | Tag |04  00                                                                   |     | 
+   59736720 |   59741488 | Rdr |50  00  57  CD                                                           |  ok | HALT
+   59838656 |   59846816 | Rdr |6A  01  CF  00  00  AB  B1                                               |  ok | ECP1
+   60680304 |   60681296 | Rdr |52(7)                                                                    |     | WUPA
+   60682532 |   60684900 | Tag |04  00                                                                   |     | 
+   60692384 |   60694848 | Rdr |93  20                                                                   |     | ANTICOLL
+   60696036 |   60701924 | Tag |6A  0B  1F  5E  20                                                       |     | 
+   60709344 |   60719808 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+   60721044 |   60724564 | Tag |08  B6  DD                                                               |  ok | 
+   60805936 |   60810704 | Rdr |50  00  57  CD                                                           |  ok | HALT
+   60867760 |   60868752 | Rdr |52(7)                                                                    |     | WUPA
+   60870004 |   60872372 | Tag |04  00                                                                   |     | 
+   60879856 |   60890320 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+   60891556 |   60895076 | Tag |08  B6  DD                                                               |  ok | 
+   60981552 |   60986320 | Rdr |50  00  57  CD                                                           |  ok | HALT
+   61045072 |   61046064 | Rdr |52(7)                                                                    |     | WUPA
+   61047300 |   61049668 | Tag |04  00                                                                   |     | 
+   61057152 |   61067616 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+   61068868 |   61072388 | Tag |08  B6  DD                                                               |  ok | 
+   61146592 |   61151360 | Rdr |60  04  D1  3D                                                           |  ok | AUTH-A(4)
+   61153300 |   61157972 | Tag |5A  4C  A5  9C                                                           |  !! | 
+   61167360 |   61176672 | Rdr |EC! 2B! 57! D1  C9  A8  7E! F1!                                          |  !! | 
+   61220704 |   61225472 | Rdr |7E  28  44! 30!                                                          |  !! | 
+   61283280 |   61288048 | Rdr |90  D0  75! AF!                                                          |  !! | 
+   61330112 |   61334880 | Rdr |62! D8! 6D! 57                                                           |  !! | AUTH-62(216)
+   61380496 |   61385200 | Rdr |38! FC  FC  45!                                                          |  !! | 
+   61442016 |   61446784 | Rdr |8D! 09! 59! 44!                                                          |  !! | 
+   61500304 |   61505072 | Rdr |50  00  57  CD                                                           |  ok | HALT
+   61562496 |   61563488 | Rdr |52(7)                                                                    |     | WUPA
+   61564740 |   61567108 | Tag |04  00                                                                   |     | 
+   61574576 |   61585040 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+   61586292 |   61589812 | Tag |08  B6  DD                                                               |  ok | 
+   61628416 |   61633184 | Rdr |50  00  57  CD                                                           |  ok | HALT
+   61691664 |   61692656 | Rdr |52(7)                                                                    |     | WUPA
+   61693892 |   61696260 | Tag |04  00                                                                   |     | 
+   61703744 |   61714208 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+   61715460 |   61718980 | Tag |08  B6  DD                                                               |  ok | 
+   61762960 |   61767728 | Rdr |60  04  D1  3D                                                           |  ok | AUTH-A(4)
+   61769668 |   61774340 | Tag |01  13  39  BD                                                           |  !! | 
+   61783680 |   61792992 | Rdr |01  30  C3  29! BC! A0! F4! 3D!                                          |  !! | 
+   61848304 |   61853008 | Rdr |50  30! D5  98!                                                          |  !! | HALT
+   61894832 |   61899536 | Rdr |3D! 28! F9  19!                                                          |  !! | 
+   61941104 |   61945808 | Rdr |F7! C8  41  AB!                                                          |  !! | 
+   61987328 |   61992096 | Rdr |E7  EA  6D  96!                                                          |  !! | 
+   62037648 |   62042352 | Rdr |DC! 36! F3  93                                                           |  !! | PPS - CID=c
+   62104016 |   62108784 | Rdr |50  00  57  CD                                                           |  ok | HALT
+   62164096 |   62165088 | Rdr |52(7)                                                                    |     | WUPA
+   62166340 |   62168708 | Tag |04  00                                                                   |     | 
+   62176176 |   62186640 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+   62187892 |   62191412 | Tag |08  B6  DD                                                               |  ok | 
+   89925008 |   89926000 | Rdr |52(7)                                                                    |     | WUPA
+   89927252 |   89929620 | Tag |04  00                                                                   |     | 
+   89937104 |   89941872 | Rdr |50  00  57  CD                                                           |  ok | HALT
+   90039040 |   90047200 | Rdr |6A  01  CF  00  00  AB  B1                                               |  ok | ECP1
+   90880736 |   90881728 | Rdr |52(7)                                                                    |     | WUPA
+   90882980 |   90885348 | Tag |04  00                                                                   |     | 
+   90892832 |   90895296 | Rdr |93  20                                                                   |     | ANTICOLL
+   90896468 |   90902356 | Tag |6A  0B  1F  5E  20                                                       |     | 
+   90909776 |   90920240 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+   90921492 |   90925012 | Tag |08  B6  DD                                                               |  ok | 
+   91061664 |   91066432 | Rdr |50  00  57  CD                                                           |  ok | HALT
+   91123632 |   91124624 | Rdr |52(7)                                                                    |     | WUPA
+   91125876 |   91128244 | Tag |04  00                                                                   |     | 
+   91135728 |   91146192 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+   91147428 |   91150948 | Tag |08  B6  DD                                                               |  ok | 
+   91204112 |   91208880 | Rdr |50  00  57  CD                                                           |  ok | HALT
+   91261056 |   91262048 | Rdr |52(7)                                                                    |     | WUPA
+   91263300 |   91265668 | Tag |04  00                                                                   |     | 
+   91273152 |   91283616 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+   91284852 |   91288372 | Tag |08  B6  DD                                                               |  ok | 
+   91343040 |   91347808 | Rdr |60  04  D1  3D                                                           |  ok | AUTH-A(4)
+   91349764 |   91354500 | Tag |2B  FD  2D  52                                                           |  !! | 
+   91363808 |   91373120 | Rdr |5C  28! 8B! 99  6E! C7! BD! E7                                           |  !! | 
+   91415392 |   91420160 | Rdr |91! 92  4D! C0!                                                          |  !! | 
+   91478160 |   91482928 | Rdr |42  36  CC! BA                                                           |  !! | 
+   91522768 |   91527536 | Rdr |4A  C3! 33  D5                                                           |  !! | 
+   91567312 |   91572080 | Rdr |CA  EA! 60! B6                                                           |  !! | 
+   91618896 |   91623664 | Rdr |02  11  F6  FB                                                           |  !! | 
+   91674992 |   91679760 | Rdr |50  00  57  CD                                                           |  ok | HALT
+   91742592 |   91743584 | Rdr |52(7)                                                                    |     | WUPA
+   91744820 |   91747188 | Tag |04  00                                                                   |     | 
+   91754672 |   91765136 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+   91766372 |   91769892 | Tag |08  B6  DD                                                               |  ok | 
+   91806192 |   91810960 | Rdr |50  00  57  CD                                                           |  ok | HALT
+   91862816 |   91863808 | Rdr |52(7)                                                                    |     | WUPA
+   91865060 |   91867428 | Tag |04  00                                                                   |     | 
+   91874912 |   91885376 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+   91886612 |   91890132 | Tag |08  B6  DD                                                               |  ok | 
+   91935856 |   91940624 | Rdr |60  04  D1  3D                                                           |  ok | AUTH-A(4)
+   91942564 |   91947236 | Tag |1D  49  31  B8                                                           |  !! | 
+   91956608 |   91965984 | Rdr |61! 96  09  1B  47  04! EF  76                                           |  !! | AUTH-B(150)
+   92028128 |   92032896 | Rdr |17! 13! 7A  8E!                                                          |  !! | 
+   92072656 |   92077360 | Rdr |C4  9B! BE! 28                                                           |  !! | 
+   92117264 |   92122032 | Rdr |D7  6E! CC  89                                                           |  !! | PPS - CID=7
+   92171936 |   92176640 | Rdr |84! 1B  6E  80!                                                          |  !! | 
+   92216176 |   92220944 | Rdr |9B  75! 46  1E!                                                          |  !! | 
+   92268352 |   92273120 | Rdr |50  00  57  CD                                                           |  ok | HALT
+   92324560 |   92325552 | Rdr |52(7)                                                                    |     | WUPA
+   92326804 |   92327188 | Tag |00(2)                                                                    |     | 
+   92336656 |   92347120 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+  120045840 |  120054000 | Rdr |6A  01  CF  00  00  AB  B1                                               |  ok | ECP1
+  120916704 |  120927168 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+  121165648 |  121176112 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+  121292384 |  121293376 | Rdr |52(7)                                                                    |     | WUPA
+  121304464 |  121314928 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+  121371520 |  121376288 | Rdr |60  04  D1  3D                                                           |  ok | AUTH-A(4)
+  121497296 |  121502000 | Rdr |11! 51! 64  CC                                                           |  !! | 
+  121542800 |  121547568 | Rdr |B5! B8! 49! 4D!                                                          |  !! | 
+  121809120 |  121813888 | Rdr |50  00  57  CD                                                           |  ok | HALT
+  150096432 |  150097424 | Rdr |52(7)                                                                    |     | WUPA
+  150098660 |  150101028 | Tag |04  00                                                                   |     | 
+  150108512 |  150113280 | Rdr |50  00  57  CD                                                           |  ok | HALT
+  150210464 |  150218624 | Rdr |6A  01  CF  00  00  AB  B1                                               |  ok | ECP1
+  151052272 |  151053264 | Rdr |52(7)                                                                    |     | WUPA
+  151054516 |  151056884 | Tag |04  00                                                                   |     | 
+  151064352 |  151066816 | Rdr |93  20                                                                   |     | ANTICOLL
+  151068004 |  151073892 | Tag |6A  0B  1F  5E  20                                                       |     | 
+  151081312 |  151091776 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+  151093012 |  151096532 | Tag |08  B6  DD                                                               |  ok | 
+  151203840 |  151208608 | Rdr |50  00  57  CD                                                           |  ok | HALT
+  151262656 |  151263648 | Rdr |52(7)                                                                    |     | WUPA
+  151264884 |  151267252 | Tag |04  00                                                                   |     | 
+  151274736 |  151285200 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+  151286452 |  151289972 | Tag |08  B6  DD                                                               |  ok | 
+  151336608 |  151341376 | Rdr |50  00  57  CD                                                           |  ok | HALT
+  151399152 |  151400144 | Rdr |52(7)                                                                    |     | WUPA
+  151401396 |  151403764 | Tag |04  00                                                                   |     | 
+  151411248 |  151421712 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+  151422948 |  151426468 | Tag |08  B6  DD                                                               |  ok | 
+  151466240 |  151471008 | Rdr |60  04  D1  3D                                                           |  ok | AUTH-A(4)
+  151472948 |  151477684 | Tag |E0  48  83  E9                                                           |  !! | 
+  151487008 |  151496384 | Rdr |C5! 2F  E2! 9C  DD! CD  91  5B                                           |  !! | 
+  151544336 |  151549040 | Rdr |48! B7! B7! 74                                                           |  !! | 
+  151590992 |  151595760 | Rdr |07  E3  D5! C9!                                                          |  !! | 
+  151644496 |  151649200 | Rdr |84  50! 2F! 5D!                                                          |  !! | 
+  151689808 |  151694512 | Rdr |E7! 0D  CB! D1                                                           |  !! | 
+  151734560 |  151739328 | Rdr |2D! 33  02  7C                                                           |  !! | 
+  151793040 |  151797808 | Rdr |50  00  57  CD                                                           |  ok | HALT
+  151849712 |  151850704 | Rdr |52(7)                                                                    |     | WUPA
+  151851940 |  151854308 | Tag |04  00                                                                   |     | 
+  151861792 |  151872256 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+  151873508 |  151877028 | Tag |08  B6  DD                                                               |  ok | 
+  151929024 |  151933792 | Rdr |50  00  57  CD                                                           |  ok | HALT
+  151987712 |  151988704 | Rdr |52(7)                                                                    |     | WUPA
+  151989940 |  151992308 | Tag |04  00                                                                   |     | 
+  151999792 |  152010256 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+  152011508 |  152015028 | Tag |08  B6  DD                                                               |  ok | 
+  152074416 |  152079184 | Rdr |60  04  D1  3D                                                           |  ok | AUTH-A(4)
+  152081140 |  152085876 | Tag |63  5A  64  E5                                                           |  !! | 
+  152095168 |  152104544 | Rdr |51! B2! EB! 9E  9D  36  9E! 3E                                           |  !! | 
+  152149936 |  152154640 | Rdr |EC  1F! B0  D8                                                           |  !! | 
+  152201936 |  152206704 | Rdr |6B  47  5C  3F!                                                          |  !! | AUTH-6B(71)
+  152246144 |  152250912 | Rdr |48! 93  D0! 15                                                           |  !! | 
+  152295584 |  152300288 | Rdr |94  C7! 40! 71                                                           |  !! | 
+  152342224 |  152346992 | Rdr |2D! FB! 44! 76                                                           |  !! | 
+  152397504 |  152402272 | Rdr |50  00  57  CD                                                           |  ok | HALT
+  152461696 |  152462688 | Rdr |52(7)                                                                    |     | WUPA
+  152463924 |  152466292 | Tag |04  00                                                                   |     | 
+  152473776 |  152484240 | Rdr |93  70  6A  0B  1F  5E  20  25  53                                       |  ok | SELECT_UID
+  152485492 |  152489012 | Tag |08  B6  DD                                                               |  ok | 
+[usb|script] pm3 --> trace save -f /home/nemo/sniff-capture
+[+] Saved 3174 bytes to binary file `/home/nemo/sniff-capture.trace`

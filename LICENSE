@@ -1,0 +1,63 @@
+# Licensing
+
+This archive mixes prose, screenshots and small scripts, which want different terms.
+Change either of these if you prefer something else; they are defaults chosen to make the
+work easy to reuse and to require nothing of you but credit.
+
+---
+
+## Documentation, screenshots and capture files: CC BY 4.0
+
+Applies to `README.md`, everything under `docs/`, `memory/`, `logs/` and `captures/`.
+
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+You may share and adapt this material for any purpose, including commercially, provided you
+give appropriate credit, link to the license, and indicate whether changes were made.
+
+---
+
+## Scripts: MIT
+
+Applies to everything under `tools/`.
+
+Copyright (c) 2026 the author of this archive.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this
+software and associated documentation files (the "Software"), to deal in the Software
+without restriction, including without limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons
+to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+---
+
+## Not covered by this license
+
+- **The Proxmark3 / Proxmark5 firmware and client** are separate projects with their own
+  licenses (GPL-3.0 and others). See https://github.com/RfidResearchGroup/proxmark3.
+- **Quoted upstream material.** Short excerpts from the Proxmark3 repository, its issues and
+  pull requests, and from `RfidResearchGroup/Proxmark5_BWM_esp32`, are quoted here for
+  identification and commentary and remain under their original terms.
+- **Product names.** Proxmark, Proxmark3, Proxmark5, Flipper Zero, MIFARE, HID, iCLASS and
+  others are trademarks of their respective owners, used here descriptively.
+
+---
+
+## A word on how to use this
+
+These documents describe reading, cloning and emulating RFID credentials. That is lawful
+and useful for cards you own, cards you have written authorization to test, and blank test
+cards bought for the purpose. It is a crime nearly everywhere otherwise, and the licenses
+above grant you no permission to do anything illegal. The guide opens with this point
+because it matters more than any of the technical content.

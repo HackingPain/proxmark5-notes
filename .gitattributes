@@ -1,0 +1,11 @@
+# Durable line-ending policy. Config is per-machine; this file travels with the
+# repo and is the only fix that survives a clone onto a different OS.
+* text=auto eol=lf
+
+*.png    binary
+*.bin    binary
+*.trace  binary
+*.html   text eol=lf
+*.md     text eol=lf
+*.sh     text eol=lf
+*.py     text eol=lf
